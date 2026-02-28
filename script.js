@@ -1,4 +1,5 @@
-const form = document.querySelector("form");
+
+const form = document.getElementById("workflowForm");
 const responseBox = document.getElementById("responseBox");
 
 form.addEventListener("submit", async function (e) {
@@ -7,8 +8,9 @@ form.addEventListener("submit", async function (e) {
     const text = document.getElementById("textInput").value;
     const imageFile = document.getElementById("imageInput").files[0];
 
+    // Show loading state
     responseBox.innerHTML = "Processing...";
-    
+
     const formData = new FormData();
     formData.append("text", text);
 
@@ -24,15 +26,18 @@ form.addEventListener("submit", async function (e) {
 
         const data = await response.json();
 
-        // If your n8n returns { output: "some text" }
-        if (data.output) {
+        // Display only the AI text result
+        if (data.result) {
+            responseBox.innerHTML = data.result;
+        } else if (data.output) {
             responseBox.innerHTML = data.output;
         } else {
+            // Fallback (debug view)
             responseBox.innerHTML = JSON.stringify(data, null, 2);
         }
 
     } catch (error) {
         responseBox.innerHTML = "Error connecting to workflow.";
-        console.error(error);
+        console.error("Error:", error);
     }
 });
