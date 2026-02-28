@@ -1,8 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>AI Analyzer</title>
+    <title>AI Text & Image Analyzer</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
@@ -11,21 +12,35 @@
 <div class="container">
     <h1>AI Text & Image Analyzer</h1>
 
-    <form>
-        <textarea placeholder="Enter your text here..."></textarea>
+    <form id="workflowForm">
+        
+        <!-- Text Input -->
+        <textarea 
+            id="textInput" 
+            placeholder="Enter your text here..."
+        ></textarea>
 
+        <!-- Image Upload -->
         <label class="file-upload">
             Upload Image
-            <input type="file" accept="image/*">
+            <input 
+                type="file" 
+                id="imageInput" 
+                accept="image/*"
+            >
         </label>
 
         <button type="submit">Analyze</button>
     </form>
 
-    <div class="response-box">
+    <!-- Response Area -->
+    <div class="response-box" id="responseBox">
         Your results will appear here...
     </div>
 </div>
+
+<!-- JavaScript File -->
+<script src="script.js"></script>
 
 </body>
 </html>
