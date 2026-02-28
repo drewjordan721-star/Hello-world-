@@ -2,11 +2,30 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Hello World</title>
+    <title>AI Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Hello World!</h1>
-    <p>This is your first deployed website on Netlify.</p>
+
+<div class="container">
+    <h1>AI Text & Image Analyzer</h1>
+
+    <form>
+        <textarea placeholder="Enter your text here..."></textarea>
+
+        <label class="file-upload">
+            Upload Image
+            <input type="file" accept="image/*">
+        </label>
+
+        <button type="submit">Analyze</button>
+    </form>
+
+    <div class="response-box">
+        Your results will appear here...
+    </div>
+</div>
+
 </body>
 </html>
